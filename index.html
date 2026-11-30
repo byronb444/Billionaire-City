@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BILLIONAIRE CITY</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🏙️</span>
+        <div>
+          <h1>BILLIONAIRE CITY</h1>
+          <p class="tagline">Start with nothing. Build an empire. Own the city.</p>
+        </div>
+      </div>
+      <div id="player-badge" class="player-badge hidden">
+        <span id="badge-name">—</span>
+        <span id="badge-cash" class="cash">$0</span>
+      </div>
+    </header>
+
+    <!-- Welcome / Create Player -->
+    <section id="welcome" class="panel">
+      <h2>Welcome to the City</h2>
+      <p class="muted">Create your character and start building your empire. Work real jobs, own businesses, climb the net-worth ladder.</p>
+      <div class="form-row">
+        <input id="displayName" type="text" placeholder="Your display name" maxlength="24" />
+        <select id="startCity">
+          <option>Dallas, TX</option>
+          <option>Houston, TX</option>
+          <option>Atlanta, GA</option>
+          <option>Miami, FL</option>
+          <option>Chicago, IL</option>
+          <option>New York, NY</option>
+          <option>Los Angeles, CA</option>
+          <option>Phoenix, AZ</option>
+        </select>
+        <button id="btn-create" class="btn primary">Create Character</button>
+      </div>
+    </section>
+
+    <!-- Main Dashboard (hidden until player exists) -->
+    <main id="dashboard" class="hidden">
+      <!-- Stats Bar -->
+      <div class="stats-bar">
+        <div class="stat">
+          <span class="label">Net Worth</span>
+          <span id="stat-networth" class="value">$0</span>
+        </div>
+        <div class="stat">
+          <span class="label">Cash</span>
+          <span id="stat-cash" class="value cash">$0</span>
+        </div>
+        <div class="stat">
+          <span class="label">Level</span>
+          <span id="stat-level" class="value">Street Hustler</span>
+        </div>
+        <div class="stat">
+          <span class="label">Reputation</span>
+          <span id="stat-rep" class="value">50</span>
+        </div>
+        <div class="stat">
+          <span class="label">XP</span>
+          <span id="stat-xp" class="value">0</span>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <nav class="tabs">
+        <button class="tab active" data-tab="businesses">Businesses</button>
+        <button class="tab" data-tab="trucking">🚛 Trucking</button>
+        <button class="tab" data-tab="tire">🛞 Tire Shop</button>
+        <button class="tab" data-tab="clothing">👕 Clothing</button>
+        <button class="tab" data-tab="tax">📋 Tax Firm</button>
+        <button class="tab" data-tab="activity">Activity</button>
+      </nav>
+
+      <!-- Tab Panels -->
+      <div id="tab-businesses" class="tab-panel active">
+        <div class="panel-header">
+          <h3>Your Empire</h3>
+          <button id="btn-open-create-biz" class="btn secondary">+ Start Business</button>
+        </div>
+        <div id="biz-list" class="card-grid"></div>
+        <div id="create-biz-form" class="panel nested hidden">
+          <h4>Start a New Business</h4>
+          <div class="form-row">
+            <input id="biz-name" type="text" placeholder="Business name (optional)" />
+            <select id="biz-type"></select>
+            <button id="btn-create-biz" class="btn primary">Purchase</button>
+            <button id="btn-cancel-biz" class="btn ghost">Cancel</button>
+          </div>
+          <p id="biz-cost" class="muted small"></p>
+        </div>
+      </div>
+
+      <div id="tab-trucking" class="tab-panel">
+        <div class="panel-header">
+          <h3>Freight Exchange</h3>
+          <button id="btn-refresh-loads" class="btn secondary">Refresh Loads</button>
+        </div>
+        <p class="muted small">Own a trucking company to accept loads. Deliver on time to earn cash & XP.</p>
+        <div id="loads-list" class="table-wrap"></div>
+      </div>
+
+      <div id="tab-tire" class="tab-panel">
+        <div class="panel-header">
+          <h3>Tire Shop Services</h3>
+        </div>
+        <p class="muted small">Own a tire shop to perform services for customers.</p>
+        <div class="service-grid">
+          <button class="service-btn" data-service="tire_change">Full Tire Change<br><span>$280</span></button>
+          <button class="service-btn" data-service="puncture_repair">Puncture Repair<br><span>$65</span></button>
+          <button class="service-btn" data-service="balance_align">Balance & Align<br><span>$140</span></button>
+          <button class="service-btn" data-service="premium_upgrade">Premium Upgrade<br><span>$520</span></button>
+        </div>
+        <div id="tire-result" class="result-box hidden"></div>
+      </div>
+
+      <div id="tab-clothing" class="tab-panel">
+        <div class="panel-header">
+          <h3>Clothing Brand</h3>
+        </div>
+        <p class="muted small">Sell inventory or restock. Own a clothing brand first.</p>
+        <div class="form-row">
+          <select id="cloth-item">
+            <option value="shirts">Shirts ($45)</option>
+            <option value="pants">Pants ($65)</option>
+            <option value="jackets">Jackets ($120)</option>
+          </select>
+          <input id="cloth-qty" type="number" min="1" value="1" style="width:80px" />
+          <button id="btn-sell-cloth" class="btn primary">Sell</button>
+          <button id="btn-restock-cloth" class="btn secondary">Restock</button>
+        </div>
+        <div id="cloth-result" class="result-box hidden"></div>
+      </div>
+
+      <div id="tab-tax" class="tab-panel">
+        <div class="panel-header">
+          <h3>Tax Firm</h3>
+        </div>
+        <p class="muted small">File simulated client returns. Own a tax firm to practice.</p>
+        <button id="btn-file-tax" class="btn primary">File Next Client Return</button>
+        <div id="tax-result" class="result-box hidden"></div>
+      </div>
+
+      <div id="tab-activity" class="tab-panel">
+        <div class="panel-header">
+          <h3>Recent Activity</h3>
+        </div>
+        <div id="activity-list" class="activity-feed"></div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>BILLIONAIRE CITY v0.2.0 — Prototype</span>
+      <span class="muted">Interactive careers · Business empire · Career ladder</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
