@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151d">
+  <title>BILLIONAIRE CITY</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">BC</span><div><strong>BILLIONAIRE CITY</strong><small>CAREER • BUSINESS • EMPIRE</small></div></div>
+    <div class="server-status"><i></i> GAME WORLD <span id="online-count">0</span> ONLINE</div>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <div><p class="eyebrow">YOUR CITY. YOUR EMPIRE.</p><h1>Build it from<br><em>the ground up.</em></h1><p class="intro">Work real jobs in a simulated world. Earn your money, open a business, serve customers and grow into an empire.</p></div>
+      <div class="hero-stat"><span>STARTING CAPITAL</span><strong>$25,000</strong><small>New player balance</small></div>
+    </section>
+    <section class="world-population panel">
+      <div><p class="eyebrow">THE GLOBAL GAME WORLD</p><h2>World population</h2><p class="muted">Every player account that joins is counted. Online players are updated while they are connected.</p></div>
+      <div class="population-numbers"><div><strong id="population-total">0</strong><span>Players joined</span></div><div><strong id="population-online">0</strong><span>Online now</span></div></div>
+    </section>
+    <section class="panel profile-panel">
+      <div><p class="eyebrow">PLAYER IDENTITY</p><h2>Create your character</h2><p class="muted">Your player profile is saved on this game server; this browser remembers your player on this device.</p></div>
+      <form id="player-form" class="inline-form"><input id="player-name" maxlength="24" minlength="2" placeholder="Choose a player name" required><button>Create player</button></form>
+      <div id="player-card" class="player-card muted">No player created yet.</div>
+    </section>
+    <section class="section-heading"><div><p class="eyebrow">CAREER MARKETPLACE</p><h2>Choose how you earn</h2></div><p class="muted">Hands-on work creates income.</p></section>
+    <section class="cards">
+      <article class="panel career-card"><div class="card-icon">🚛</div><h3>Trucking & logistics</h3><p>Find freight, accept a contract and complete a delivery.</p><button class="secondary" data-tab="trucking">Open freight board</button></article>
+      <article class="panel career-card"><div class="card-icon">🛞</div><h3>Tire shop</h3><p>Open a shop and work through a customer tire-service order.</p><button class="secondary" data-tab="tire">Open tire shop</button></article>
+      <article class="panel career-card"><div class="card-icon">👕</div><h3>Clothing brand</h3><p>Create products, stock inventory and sell items to customers.</p><button class="secondary" data-tab="clothing">Open clothing studio</button></article>
+    </section>
+    <nav class="tabs" aria-label="Business activities">
+      <button class="tab active" data-tab="overview">Empire overview</button>
+      <button class="tab" data-tab="trucking">Trucking</button>
+      <button class="tab" data-tab="tire">Tire shop</button>
+      <button class="tab" data-tab="clothing">Clothing</button>
+      <button class="tab" data-tab="social">Friends & partners</button>
+    </nav>
+    <section id="overview" class="tab-content panel">
+      <div class="section-heading"><div><p class="eyebrow">YOUR OPERATIONS</p><h2>Empire overview</h2></div><button id="refresh" class="secondary">Refresh</button></div>
+      <div id="stats" class="stats"><div class="empty">Create a player to get started.</div></div>
+      <div class="columns"><div><h3>Your businesses</h3><div id="business-list" class="list muted">No businesses yet.</div></div><div><h3>City activity</h3><div id="activity-list" class="list muted">No activity yet.</div></div></div>
+      <div class="create-business"><h3>Start a business</h3><form id="business-form" class="form-grid"><label>Business name<input id="business-name" required maxlength="48" placeholder="Example: RoadKing Logistics"></label><label>Business type<select id="business-type"><option value="trucking">Trucking company — $12,000</option><option value="tire_shop">Tire shop — $8,000</option><option value="clothing_brand">Clothing brand — $5,000</option></select></label><label>City<input id="business-city" value="Dallas, TX" maxlength="60"></label><button>Create business</button></form></div>
+    </section>
+    <section id="trucking" class="tab-content panel hidden">
+      <p class="eyebrow">CAREER: TRUCKING</p><h2>Freight exchange</h2><p class="muted">Accept a load, complete the simulated delivery and earn the contract payout.</p><div id="load-board" class="list"></div>
+    </section>
+    <section id="tire" class="tab-content panel hidden">
+      <p class="eyebrow">CAREER: AUTOMOTIVE SERVICE</p><h2>Tire shop work order</h2><p class="muted">Create a tire shop first. Then complete each service step to collect payment.</p><div class="inline-form"><select id="tire-business"></select><input id="customer-name" placeholder="Customer name" value="Walk-in customer"><button id="create-tire-job">Create work order</button></div><div id="tire-workflow" class="workflow muted">No active work order.</div>
+    </section>
+    <section id="clothing" class="tab-content panel hidden">
+      <p class="eyebrow">CAREER: FASHION & RETAIL</p><h2>Clothing studio</h2><p class="muted">Add stock to your brand, then sell items to simulated customers.</p>
+      <form id="product-form" class="form-grid"><label>Brand<select id="clothing-business"></select></label><label>Product name<input id="product-name" required placeholder="City Signature Tee"></label><label>Price ($)<input id="product-price" type="number" min="1" value="45" required></label><label>Starting quantity<input id="product-quantity" type="number" min="1" value="20" required></label><button>Add product inventory</button></form>
+      <div id="product-list" class="list"></div>
+    </section>
+
+    <section id="social" class="tab-content panel hidden">
+      <p class="eyebrow">PLAY TOGETHER</p><h2>Friends & business partners</h2>
+      <p class="muted">Find players by their exact display name, send friend requests, and invite accepted friends to co-own your businesses.</p>
+      <div class="social-grid">
+        <div><h3>Find a player</h3><form id="friend-form" class="inline-form"><input id="friend-name" placeholder="Exact player name" maxlength="24" required><button>Send friend request</button></form><div id="friend-results" class="list muted"></div></div>
+        <div><h3>Your friends</h3><div id="friends-list" class="list muted">No friends yet.</div></div>
+        <div><h3>Friend requests</h3><div id="friend-requests" class="list muted">No pending requests.</div></div>
+        <div><h3>Business partnership invitations</h3><div id="partner-requests" class="list muted">No pending invitations.</div></div>
+      </div>
+      <div class="create-business"><h3>Invite a friend to co-own a business</h3><form id="partner-form" class="form-grid"><label>Your business<select id="partner-business"></select></label><label>Friend<select id="partner-friend"></select></label><button>Send co-owner invitation</button></form><p class="muted">A partner must accept the invitation before becoming a co-owner. Both owners can work in the business.</p></div>
+    </section>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <footer><span>BILLIONAIRE CITY • Prototype 0.3</span><span>Fictional game economy — no real payments or freight contracts.</span></footer>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
