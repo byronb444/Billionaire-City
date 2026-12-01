@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0b0f14" />
+  <title>BILLIONAIRE CITY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --surface: #141a22;
+      --surface2: #1c2430;
+      --border: #2a3544;
+      --text: #e8eef6;
+      --muted: #8b9bb0;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #22c55e;
+      --cash: #34d399;
+      --radius: 10px;
+      --font: 'Inter', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #app { max-width: 1100px; margin: 0 auto; padding: 1rem 0.85rem 3rem; }
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1.4rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap; gap: 0.6rem;
+    }
+    .logo { display: flex; gap: 0.7rem; align-items: center; }
+    .logo-icon { font-size: 1.8rem; }
+    .logo h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.02em; }
+    .tagline { font-size: 0.75rem; color: var(--muted); }
+    .player-badge {
+      display: flex; gap: 0.65rem; align-items: center;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 0.4rem 0.85rem; border-radius: 999px; font-size: 0.88rem; font-weight: 600;
+    }
+    .cash { color: var(--cash); font-family: var(--mono); }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.2rem; margin-bottom: 1.1rem;
+    }
+    .panel.nested { margin-top: 0.9rem; background: var(--surface2); }
+    .panel h2 { font-size: 1.15rem; margin-bottom: 0.35rem; }
+    .panel h3 { font-size: 1rem; }
+    .muted { color: var(--muted); }
+    .small { font-size: 0.82rem; }
+    .form-row {
+      display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.9rem; align-items: center;
+    }
+    input, select {
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      padding: 0.55rem 0.75rem; border-radius: 8px; font-size: 0.9rem;
+      font-family: var(--font); min-width: 120px;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
+    .btn {
+      border: none; border-radius: 8px; padding: 0.55rem 1rem;
+      font-size: 0.9rem; font-weight: 600; cursor: pointer;
+      font-family: var(--font); transition: background 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn.primary { background: var(--primary); color: #fff; }
+    .btn.primary:hover { background: var(--primary-hover); }
+    .btn.secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+    .btn.ghost { background: transparent; color: var(--muted); }
+    .stats-bar {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.6rem; margin-bottom: 1.1rem;
+    }
+    .stat {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 0.75rem 0.9rem;
+    }
+    .stat .label {
+      display: block; font-size: 0.68rem; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--muted); margin-bottom: 0.15rem;
+    }
+    .stat .value { font-size: 1.05rem; font-weight: 700; font-family: var(--mono); }
+    .tabs {
+      display: flex; gap: 0.3rem; flex-wrap: wrap; margin-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border); padding-bottom: 0.45rem;
+    }
+    .tab {
+      background: transparent; border: none; color: var(--muted);
+      padding: 0.4rem 0.8rem; border-radius: 6px; cursor: pointer;
+      font-size: 0.84rem; font-weight: 500; font-family: var(--font);
+    }
+    .tab:hover { color: var(--text); background: var(--surface); }
+    .tab.active { background: var(--primary); color: #fff; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .panel-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 0.65rem; flex-wrap: wrap; gap: 0.4rem;
+    }
+    .card-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0.75rem;
+    }
+    .card {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 0.9rem;
+    }
+    .card .icon { font-size: 1.4rem; margin-bottom: 0.3rem; }
+    .card .name { font-weight: 600; margin-bottom: 0.15rem; }
+    .card .meta { font-size: 0.8rem; color: var(--muted); }
+    .card .value-line { margin-top: 0.4rem; font-family: var(--mono); color: var(--cash); font-size: 0.85rem; }
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 0.55rem 0.55rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 500; font-size: 0.72rem; text-transform: uppercase; }
+    td { font-family: var(--mono); }
+    td.actions { font-family: var(--font); }
+    .service-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 0.6rem; margin-top: 0.65rem;
+    }
+    .service-btn {
+      background: var(--surface2); border: 1px solid var(--border); color: var(--text);
+      padding: 0.9rem 0.65rem; border-radius: var(--radius); cursor: pointer;
+      font-family: var(--font); font-weight: 500; text-align: center;
+    }
+    .service-btn:hover { border-color: var(--primary); }
+    .service-btn span { display: block; margin-top: 0.25rem; color: var(--cash); font-family: var(--mono); font-size: 0.88rem; }
+    .result-box {
+      margin-top: 0.9rem; background: var(--surface2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 0.8rem 0.95rem; font-size: 0.88rem;
+    }
+    .result-box.success { border-color: var(--success); }
+    .activity-feed { display: flex; flex-direction: column; gap: 0.4rem; }
+    .activity-item {
+      background: var(--surface2); border: 1px solid var(--border); border-radius: 8px;
+      padding: 0.6rem 0.85rem; font-size: 0.85rem;
+      display: flex; justify-content: space-between; gap: 0.8rem;
+    }
+    .activity-item .amount { font-family: var(--mono); color: var(--cash); white-space: nowrap; }
+    .toast {
+      position: fixed; bottom: 1.4rem; left: 50%; transform: translateX(-50%);
+      background: var(--surface2); border: 1px solid var(--border); color: var(--text);
+      padding: 0.7rem 1.15rem; border-radius: 999px; font-size: 0.88rem; font-weight: 500;
+      z-index: 100; box-shadow: 0 8px 30px rgba(0,0,0,0.45); max-width: 90vw; text-align: center;
+    }
+    .toast.success { border-color: var(--success); }
+    .toast.error { border-color: #ef4444; }
+    .hidden { display: none !important; }
+    .footer {
+      margin-top: 2.2rem; padding-top: 0.9rem; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem;
+      font-size: 0.78rem; color: var(--muted);
+    }
+    .reset-btn {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      padding: 0.3rem 0.7rem; border-radius: 6px; font-size: 0.75rem; cursor: pointer;
+    }
+    @media (max-width: 600px) {
+      .header { flex-direction: column; align-items: flex-start; }
+      .form-row { flex-direction: column; align-items: stretch; }
+      input, select, .btn { width: 100%; }
+      .stats-bar { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🏙️</span>
+        <div>
+          <h1>BILLIONAIRE CITY</h1>
+          <p class="tagline">Start with nothing. Build an empire. Own the city.</p>
+        </div>
+      </div>
+      <div id="player-badge" class="player-badge hidden">
+        <span id="badge-name">—</span>
+        <span id="badge-cash" class="cash">$0</span>
+      </div>
+    </header>
+
+    <section id="welcome" class="panel">
+      <h2>Welcome to the City</h2>
+      <p class="muted">Create your character and start building your empire. Works offline on any device.</p>
+      <div class="form-row">
+        <input id="displayName" type="text" placeholder="Your display name" maxlength="24" />
+        <select id="startCity">
+          <option>Dallas, TX</option>
+          <option>Houston, TX</option>
+          <option>Atlanta, GA</option>
+          <option>Miami, FL</option>
+          <option>Chicago, IL</option>
+          <option>New York, NY</option>
+          <option>Los Angeles, CA</option>
+          <option>Phoenix, AZ</option>
+        </select>
+        <button id="btn-create" class="btn primary">Create Character</button>
+      </div>
+    </section>
+
+    <main id="dashboard" class="hidden">
+      <div class="stats-bar">
+        <div class="stat"><span class="label">Net Worth</span><span id="stat-networth" class="value">$0</span></div>
+        <div class="stat"><span class="label">Cash</span><span id="stat-cash" class="value cash">$0</span></div>
+        <div class="stat"><span class="label">Level</span><span id="stat-level" class="value">Street Hustler</span></div>
+        <div class="stat"><span class="label">Reputation</span><span id="stat-rep" class="value">50</span></div>
+        <div class="stat"><span class="label">XP</span><span id="stat-xp" class="value">0</span></div>
+      </div>
+
+      <nav class="tabs">
+        <button class="tab active" data-tab="businesses">Businesses</button>
+        <button class="tab" data-tab="trucking">🚛 Trucking</button>
+        <button class="tab" data-tab="tire">🛞 Tire Shop</button>
+        <button class="tab" data-tab="clothing">👕 Clothing</button>
+        <button class="tab" data-tab="tax">📋 Tax Firm</button>
+        <button class="tab" data-tab="activity">Activity</button>
+      </nav>
+
+      <div id="tab-businesses" class="tab-panel active">
+        <div class="panel-header">
+          <h3>Your Empire</h3>
+          <button id="btn-open-create-biz" class="btn secondary">+ Start Business</button>
+        </div>
+        <div id="biz-list" class="card-grid"></div>
+        <div id="create-biz-form" class="panel nested hidden">
+          <h4>Start a New Business</h4>
+          <div class="form-row">
+            <input id="biz-name" type="text" placeholder="Business name (optional)" />
+            <select id="biz-type"></select>
+            <button id="btn-create-biz" class="btn primary">Purchase</button>
+            <button id="btn-cancel-biz" class="btn ghost">Cancel</button>
+          </div>
+          <p id="biz-cost" class="muted small"></p>
+        </div>
+      </div>
+
+      <div id="tab-trucking" class="tab-panel">
+        <div class="panel-header">
+          <h3>Freight Exchange</h3>
+          <button id="btn-refresh-loads" class="btn secondary">Refresh Loads</button>
+        </div>
+        <p class="muted small">Own a trucking company to accept loads. Deliver on time to earn cash & XP.</p>
+        <div id="loads-list" class="table-wrap"></div>
+      </div>
+
+      <div id="tab-tire" class="tab-panel">
+        <div class="panel-header"><h3>Tire Shop Services</h3></div>
+        <p class="muted small">Own a tire shop to perform services for customers.</p>
+        <div class="service-grid">
+          <button class="service-btn" data-service="tire_change">Full Tire Change<br><span>$280</span></button>
+          <button class="service-btn" data-service="puncture_repair">Puncture Repair<br><span>$65</span></button>
+          <button class="service-btn" data-service="balance_align">Balance & Align<br><span>$140</span></button>
+          <button class="service-btn" data-service="premium_upgrade">Premium Upgrade<br><span>$520</span></button>
+        </div>
+        <div id="tire-result" class="result-box hidden"></div>
+      </div>
+
+      <div id="tab-clothing" class="tab-panel">
+        <div class="panel-header"><h3>Clothing Brand</h3></div>
+        <p class="muted small">Sell inventory or restock. Own a clothing brand first.</p>
+        <div class="form-row">
+          <select id="cloth-item">
+            <option value="shirts">Shirts ($45)</option>
+            <option value="pants">Pants ($65)</option>
+            <option value="jackets">Jackets ($120)</option>
+          </select>
+          <input id="cloth-qty" type="number" min="1" value="1" style="width:80px" />
+          <button id="btn-sell-cloth" class="btn primary">Sell</button>
+          <button id="btn-restock-cloth" class="btn secondary">Restock</button>
+        </div>
+        <div id="cloth-result" class="result-box hidden"></div>
+      </div>
+
+      <div id="tab-tax" class="tab-panel">
+        <div class="panel-header"><h3>Tax Firm</h3></div>
+        <p class="muted small">File simulated client returns. Own a tax firm to practice.</p>
+        <button id="btn-file-tax" class="btn primary">File Next Client Return</button>
+        <div id="tax-result" class="result-box hidden"></div>
+      </div>
+
+      <div id="tab-activity" class="tab-panel">
+        <div class="panel-header"><h3>Recent Activity</h3></div>
+        <div id="activity-list" class="activity-feed"></div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>BILLIONAIRE CITY · Play anywhere</span>
+      <button class="reset-btn" id="btn-reset">Reset Progress</button>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+  /* ═══════════════════════════════════════════════════════════
+     BILLIONAIRE CITY — Pure Client-Side Engine (GitHub Pages ready)
+     All data stored in localStorage. Works offline on any device.
+  ═══════════════════════════════════════════════════════════ */
+
+  const STORAGE_KEY = 'billionaire_city_v1';
+
+  const BUSINESS_TYPES = {
+    restaurant:       { name: 'Restaurant / Franchise', category: 'legitimate', baseCost: 25000, description: 'Cook, serve, manage staff and expand locations.', icon: '🍔' },
+    car_dealership:   { name: 'Car Dealership', category: 'legitimate', baseCost: 75000, description: 'Buy inventory and close vehicle deals.', icon: '🚗' },
+    real_estate:      { name: 'Real Estate Company', category: 'legitimate', baseCost: 20000, description: 'Show properties, close deals, manage rentals.', icon: '🏠' },
+    construction:     { name: 'Construction Company', category: 'legitimate', baseCost: 45000, description: 'Bid on projects and manage crews.', icon: '🏗️' },
+    retail:           { name: 'Retail Store', category: 'legitimate', baseCost: 15000, description: 'Stock shelves and serve customers.', icon: '🛒' },
+    nightclub:        { name: 'Nightclub / Entertainment', category: 'legitimate', baseCost: 60000, description: 'Book talent and run nightlife.', icon: '🎤' },
+    trucking:         { name: 'Transportation & Logistics', category: 'legitimate', baseCost: 15000, description: 'Haul freight, deliver on time, build a fleet.', icon: '🚛', interactive: true },
+    tire_shop:        { name: 'Tire Shop / Automotive', category: 'legitimate', baseCost: 8000, description: 'Change tires, repair punctures, sell rubber.', icon: '🛞', interactive: true },
+    clothing:         { name: 'Clothing Brand / Fashion', category: 'legitimate', baseCost: 12000, description: 'Design, stock and sell clothing.', icon: '👕', interactive: true },
+    tax_firm:         { name: 'Tax Preparation Firm', category: 'legitimate', baseCost: 10000, description: 'Process client returns and grow your firm.', icon: '📋', interactive: true },
+    drug_empire:      { name: 'Fictional Drug Empire', category: 'underground', baseCost: 35000, description: 'High-risk fictional underground network.', icon: '💊' },
+    black_market:     { name: 'Black-Market Trading', category: 'underground', baseCost: 22000, description: 'Trade restricted fictional goods.', icon: '🕶️' },
+    smuggling:        { name: 'Smuggling Operations', category: 'underground', baseCost: 40000, description: 'Move high-value fictional cargo.', icon: '📦' },
+    illegal_gambling: { name: 'Illegal Gambling', category: 'underground', baseCost: 28000, description: 'Run underground games (fictional).', icon: '🎲' },
+    underground_club: { name: 'Underground Club', category: 'underground', baseCost: 50000, description: 'Exclusive after-hours venue.', icon: '🕳️' },
+    stolen_goods:     { name: 'Stolen Goods Operations', category: 'underground', baseCost: 18000, description: 'Fence hot merchandise (fictional).', icon: '🔑' },
+    organized_crime:  { name: 'Organized Crime Network', category: 'underground', baseCost: 100000, description: 'Build influence and control territory.', icon: '🕴️' },
+    bank:             { name: 'Bank', category: 'corporate', baseCost: 250000, description: 'Accept deposits and issue loans.', icon: '🏦' },
+    investment_firm:  { name: 'Investment Firm', category: 'corporate', baseCost: 150000, description: 'Manage portfolios and make deals.', icon: '📈' },
+    tech_company:     { name: 'Technology Company', category: 'corporate', baseCost: 120000, description: 'Build products and scale a tech empire.', icon: '💻' },
+    entertainment_corp:{ name: 'Entertainment Corporation', category: 'corporate', baseCost: 180000, description: 'Produce content and dominate media.', icon: '🎬' },
+    private_security: { name: 'Private Security Company', category: 'corporate', baseCost: 90000, description: 'Protect assets and win contracts.', icon: '🛡️' },
+    international_corp:{ name: 'International Corporation', category: 'corporate', baseCost: 500000, description: 'Operate across borders and acquire companies.', icon: '🌐' },
+  };
+
+  const CITIES = ['Dallas, TX','Houston, TX','Atlanta, GA','Miami, FL','Chicago, IL','New York, NY','Los Angeles, CA','Phoenix, AZ','Denver, CO','Seattle, WA'];
+  const CARGO = [
+    { name: 'Electronics', base: 2.8 }, { name: 'Retail Merchandise', base: 2.2 },
+    { name: 'Industrial Equipment', base: 3.5 }, { name: 'Perishable Goods', base: 3.0 },
+    { name: 'Automotive Parts', base: 2.6 }, { name: 'Building Materials', base: 2.4 },
+    { name: 'Furniture', base: 2.1 }, { name: 'Medical Supplies', base: 4.0 },
+  ];
+
+  const LEVELS = [
+    { level: 1, title: 'Street Hustler', min: 0 },
+    { level: 2, title: 'Entrepreneur', min: 100000 },
+    { level: 3, title: 'Business Owner', min: 1000000 },
+    { level: 4, title: 'Millionaire', min: 10000000 },
+    { level: 5, title: 'Mogul', min: 100000000 },
+    { level: 6, title: 'Billionaire', min: 1000000000 },
+    { level: 7, title: 'Global Tycoon', min: 10000000000 },
+  ];
+
+  let state = null;
+
+  function uid(prefix) {
+    return (prefix || 'id') + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  function money(n) { return '$' + Math.round(n).toLocaleString(); }
+
+  function save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) state = JSON.parse(raw);
+    } catch { state = null; }
+  }
+
+  function getLevel(netWorth) {
+    let cur = LEVELS[0];
+    for (const l of LEVELS) if (netWorth >= l.min) cur = l;
+    return cur;
+  }
+
+  function recalcNetWorth() {
+    const bizValue = state.businesses.reduce((s, b) => s + b.value, 0);
+    state.player.netWorth = state.player.cash + bizValue;
+    state.player.level = getLevel(state.player.netWorth);
+  }
+
+  function addTxn(type, amount, description) {
+    state.transactions.unshift({
+      id: uid('txn'), type, amount, description, ts: new Date().toISOString()
+    });
+    if (state.transactions.length > 50) state.transactions.length = 50;
+  }
+
+  function toast(msg, type = 'success') {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = 'toast ' + type;
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.add('hidden'), 2600);
+  }
+
+  /* ─── Create Player ─── */
+  function createPlayer() {
+    const name = document.getElementById('displayName').value.trim();
+    const city = document.getElementById('startCity').value;
+    if (!name || name.length < 2) return toast('Enter a name (2+ characters)', 'error');
+
+    state = {
+      player: {
+        id: uid('plr'),
+        displayName: name,
+        cash: 5000,
+        netWorth: 5000,
+        city,
+        experience: 0,
+        reputation: 50,
+        level: LEVELS[0],
+        stats: { deliveries: 0, repairs: 0, sales: 0, taxReturns: 0 }
+      },
+      businesses: [],
+      loads: [],
+      transactions: []
+    };
+    generateLoads(12);
+    save();
+    showDashboard();
+    toast('Welcome, ' + name + '!');
+  }
+
+  /* ─── Businesses ─── */
+  function createBusiness() {
+    const type = document.getElementById('biz-type').value;
+    const name = document.getElementById('biz-name').value.trim();
+    const def = BUSINESS_TYPES[type];
+    if (!def) return;
+    if (state.player.cash < def.baseCost) {
+      return toast('Need ' + money(def.baseCost) + ' — you have ' + money(state.player.cash), 'error');
+    }
+
+    state.player.cash -= def.baseCost;
+    const biz = {
+      id: uid('biz'),
+      name: name || (state.player.displayName + "'s " + def.name),
+      type,
+      city: state.player.city,
+      value: def.baseCost,
+      revenue: 0,
+      inventory: type === 'clothing' ? { shirts: 50, pants: 30, jackets: 15 } : null,
+      createdAt: new Date().toISOString()
+    };
+    state.businesses.push(biz);
+    recalcNetWorth();
+    save();
+    document.getElementById('create-biz-form').classList.add('hidden');
+    document.getElementById('biz-name').value = '';
+    renderAll();
+    toast('Opened ' + biz.name + '!');
+  }
+
+  function hasBiz(type) {
+    return state.businesses.some(b => b.type === type);
+  }
+
+  function getBiz(type) {
+    return state.businesses.find(b => b.type === type);
+  }
+
+  /* ─── Trucking ─── */
+  function generateLoads(count) {
+    state.loads = [];
+    for (let i = 0; i < count; i++) {
+      const origin = CITIES[Math.floor(Math.random() * CITIES.length)];
+      let dest;
+      do { dest = CITIES[Math.floor(Math.random() * CITIES.length)]; } while (dest === origin);
+      const cargo = CARGO[Math.floor(Math.random() * CARGO.length)];
+      const dist = 150 + Math.floor(Math.random() * 900);
+      const pay = Math.round(dist * cargo.base * (0.9 + Math.random() * 0.3));
+      state.loads.push({
+        id: uid('load'), origin, destination: dest, cargo: cargo.name,
+        distance: dist, pay, status: 'available'
+      });
+    }
+  }
+
+  function acceptAndComplete(loadId) {
+    if (!hasBiz('trucking')) return toast('You need a trucking company first', 'error');
+    const load = state.loads.find(l => l.id === loadId);
+    if (!load || load.status !== 'available') return toast('Load no longer available', 'error');
+
+    load.status = 'completed';
+    state.player.cash += load.pay;
+    state.player.experience += Math.floor(load.distance / 50);
+    state.player.stats.deliveries += 1;
+    state.player.reputation = Math.min(100, state.player.reputation + 1);
+
+    const biz = getBiz('trucking');
+    if (biz) {
+      biz.revenue += load.pay;
+      biz.value += Math.floor(load.pay * 0.15);
+    }
+    addTxn('delivery', load.pay, load.origin + ' → ' + load.destination + ' (' + load.cargo + ')');
+    recalcNetWorth();
+    save();
+    toast('Delivered! +' + money(load.pay));
+    renderAll();
+    renderLoads();
+  }
+
+  function refreshLoads() {
+    generateLoads(12);
+    save();
+    renderLoads();
+    toast('New loads posted');
+  }
+
+  /* ─── Tire Shop ─── */
+  function doTireService(serviceType) {
+    if (!hasBiz('tire_shop')) return toast('You need a tire shop first', 'error');
+    const services = {
+      tire_change: { name: 'Full Tire Change (4)', pay: 280, xp: 8 },
+      puncture_repair: { name: 'Puncture Repair', pay: 65, xp: 3 },
+      balance_align: { name: 'Balance & Alignment', pay: 140, xp: 5 },
+      premium_upgrade: { name: 'Premium Tire Upgrade', pay: 520, xp: 12 }
+    };
+    const s = services[serviceType];
+    if (!s) return;
+
+    state.player.cash += s.pay;
+    state.player.experience += s.xp;
+    state.player.stats.repairs += 1;
+    state.player.reputation = Math.min(100, state.player.reputation + 0.5);
+
+    const biz = getBiz('tire_shop');
+    if (biz) {
+      biz.revenue += s.pay;
+      biz.value += Math.floor(s.pay * 0.12);
+    }
+    addTxn('tire', s.pay, s.name);
+    recalcNetWorth();
+    save();
+
+    const box = document.getElementById('tire-result');
+    box.classList.remove('hidden');
+    box.className = 'result-box success';
+    box.innerHTML = 'Completed <strong>' + s.name + '</strong> · Earned <strong>' + money(s.pay) + '</strong>';
+    toast('+' + money(s.pay) + ' from tire service');
+    renderAll();
+  }
+
+  /* ─── Clothing ─── */
+  function sellClothing() {
+    if (!hasBiz('clothing')) return toast('You need a clothing brand first', 'error');
+    const item = document.getElementById('cloth-item').value;
+    const qty = Number(document.getElementById('cloth-qty').value) || 1;
+    const prices = { shirts: 45, pants: 65, jackets: 120 };
+    const biz = getBiz('clothing');
+    if (!biz.inventory[item] || biz.inventory[item] < qty) {
+      return toast('Not enough ' + item + ' in inventory', 'error');
+    }
+    const revenue = prices[item] * qty;
+    biz.inventory[item] -= qty;
+    state.player.cash += revenue;
+    state.player.stats.sales += qty;
+    state.player.experience += qty * 2;
+    biz.revenue += revenue;
+    biz.value += Math.floor(revenue * 0.1);
+    addTxn('clothing', revenue, 'Sold ' + qty + ' ' + item);
+    recalcNetWorth();
+    save();
+
+    const box = document.getElementById('cloth-result');
+    box.classList.remove('hidden');
+    box.innerHTML = 'Sold ' + qty + ' ' + item + ' · +' + money(revenue) + ' · Left: ' + biz.inventory[item];
+    toast('Sold! +' + money(revenue));
+    renderAll();
+  }
+
+  function restockClothing() {
+    if (!hasBiz('clothing')) return toast('You need a clothing brand first', 'error');
+    const item = document.getElementById('cloth-item').value;
+    const qty = Number(document.getElementById('cloth-qty').value) || 10;
+    const costs = { shirts: 18, pants: 28, jackets: 55 };
+    const cost = (costs[item] || 20) * qty;
+    if (state.player.cash < cost) return toast('Not enough cash to restock', 'error');
+
+    state.player.cash -= cost;
+    const biz = getBiz('clothing');
+    biz.inventory[item] = (biz.inventory[item] || 0) + qty;
+    recalcNetWorth();
+    save();
+
+    const box = document.getElementById('cloth-result');
+    box.classList.remove('hidden');
+    box.innerHTML = 'Restocked ' + qty + ' ' + item + ' for ' + money(cost) + '. Inventory: ' + JSON.stringify(biz.inventory);
+    toast('Inventory restocked');
+    renderAll();
+  }
+
+  /* ─── Tax Firm ─── */
+  function fileTax() {
+    if (!hasBiz('tax_firm')) return toast('You need a tax firm first', 'error');
+    const clients = [
+      { name: 'Simple W-2', pay: 120, xp: 4 },
+      { name: 'Self-Employed Schedule C', pay: 280, xp: 9 },
+      { name: 'Small Business 1120-S', pay: 450, xp: 14 },
+      { name: 'Multi-State Return', pay: 380, xp: 12 },
+      { name: 'Amended Return', pay: 220, xp: 7 }
+    ];
+    const c = clients[Math.floor(Math.random() * clients.length)];
+    state.player.cash += c.pay;
+    state.player.experience += c.xp;
+    state.player.stats.taxReturns += 1;
+    state.player.reputation = Math.min(100, state.player.reputation + 0.8);
+
+    const biz = getBiz('tax_firm');
+    if (biz) {
+      biz.revenue += c.pay;
+      biz.value += Math.floor(c.pay * 0.18);
+    }
+    addTxn('tax', c.pay, 'Filed ' + c.name);
+    recalcNetWorth();
+    save();
+
+    const box = document.getElementById('tax-result');
+    box.classList.remove('hidden');
+    box.className = 'result-box success';
+    box.innerHTML = 'Filed <strong>' + c.name + '</strong> · Earned <strong>' + money(c.pay) + '</strong>';
+    toast('+' + money(c.pay) + ' tax fee');
+    renderAll();
+  }
+
+  /* ─── Render ─── */
+  function renderAll() {
+    if (!state) return;
+    const p = state.player;
+    document.getElementById('badge-name').textContent = p.displayName;
+    document.getElementById('badge-cash').textContent = money(p.cash);
+    document.getElementById('stat-networth').textContent = money(p.netWorth);
+    document.getElementById('stat-cash').textContent = money(p.cash);
+    document.getElementById('stat-level').textContent = p.level.title;
+    document.getElementById('stat-rep').textContent = Math.round(p.reputation);
+    document.getElementById('stat-xp').textContent = p.experience.toLocaleString();
+
+    // Businesses
+    const list = document.getElementById('biz-list');
+    if (!state.businesses.length) {
+      list.innerHTML = '<p class="muted">No businesses yet. Start one to begin earning.</p>';
+    } else {
+      list.innerHTML = state.businesses.map(b => {
+        const def = BUSINESS_TYPES[b.type] || {};
+        return '<div class="card"><div class="icon">' + (def.icon || '🏢') + '</div>' +
+          '<div class="name">' + b.name + '</div>' +
+          '<div class="meta">' + (def.name || b.type) + ' · ' + b.city + '</div>' +
+          '<div class="value-line">Value ' + money(b.value) + ' · Revenue ' + money(b.revenue) + '</div></div>';
+      }).join('');
+    }
+
+    // Activity
+    const act = document.getElementById('activity-list');
+    if (!state.transactions.length) {
+      act.innerHTML = '<p class="muted">No activity yet.</p>';
+    } else {
+      act.innerHTML = state.transactions.slice(0, 15).map(t =>
+        '<div class="activity-item"><span>' + t.description + '</span><span class="amount">+' + money(t.amount) + '</span></div>'
+      ).join('');
+    }
+  }
+
+  function renderLoads() {
+    const el = document.getElementById('loads-list');
+    const available = (state.loads || []).filter(l => l.status === 'available');
+    if (!available.length) {
+      el.innerHTML = '<p class="muted">No loads. Click Refresh Loads.</p>';
+      return;
+    }
+    el.innerHTML = '<table><thead><tr><th>Origin</th><th>Destination</th><th>Cargo</th><th>Miles</th><th>Pay</th><th></th></tr></thead><tbody>' +
+      available.map(l =>
+        '<tr><td>' + l.origin + '</td><td>' + l.destination + '</td><td>' + l.cargo + '</td><td>' + l.distance +
+        '</td><td style="color:var(--cash)">' + money(l.pay) + '</td><td class="actions">' +
+        '<button class="btn secondary" style="padding:0.3rem 0.55rem;font-size:0.78rem" onclick="acceptAndComplete(\'' + l.id + '\')">Accept & Deliver</button></td></tr>'
+      ).join('') + '</tbody></table>';
+  }
+
+  function showDashboard() {
+    document.getElementById('welcome').classList.add('hidden');
+    document.getElementById('dashboard').classList.remove('hidden');
+    document.getElementById('player-badge').classList.remove('hidden');
+    renderAll();
+  }
+
+  function fillBizSelect() {
+    const sel = document.getElementById('biz-type');
+    sel.innerHTML = '';
+    const groups = { legitimate: 'Legitimate', underground: 'Underground (Fictional)', corporate: 'Corporate' };
+    for (const [cat, label] of Object.entries(groups)) {
+      const og = document.createElement('optgroup');
+      og.label = label;
+      Object.entries(BUSINESS_TYPES).filter(([, d]) => d.category === cat).forEach(([key, def]) => {
+        const opt = document.createElement('option');
+        opt.value = key;
+        opt.textContent = def.icon + ' ' + def.name + ' — ' + money(def.baseCost);
+        og.appendChild(opt);
+      });
+      sel.appendChild(og);
+    }
+    updateBizCost();
+  }
+
+  function updateBizCost() {
+    const def = BUSINESS_TYPES[document.getElementById('biz-type').value];
+    if (def) document.getElementById('biz-cost').textContent = def.description + ' · Startup: ' + money(def.baseCost);
+  }
+
+  function setupTabs() {
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+        if (tab.dataset.tab === 'trucking') renderLoads();
+        if (tab.dataset.tab === 'activity') renderAll();
+      });
+    });
+  }
+
+  function resetProgress() {
+    if (!confirm('Delete all progress and start over?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    state = null;
+    location.reload();
+  }
+
+  /* ─── Init ─── */
+  document.addEventListener('DOMContentLoaded', () => {
+    setupTabs();
+    fillBizSelect();
+    load();
+
+    document.getElementById('btn-create').addEventListener('click', createPlayer);
+    document.getElementById('displayName').addEventListener('keydown', e => e.key === 'Enter' && createPlayer());
+    document.getElementById('btn-open-create-biz').addEventListener('click', () => {
+      document.getElementById('create-biz-form').classList.toggle('hidden');
+    });
+    document.getElementById('btn-cancel-biz').addEventListener('click', () => {
+      document.getElementById('create-biz-form').classList.add('hidden');
+    });
+    document.getElementById('btn-create-biz').addEventListener('click', createBusiness);
+    document.getElementById('biz-type').addEventListener('change', updateBizCost);
+    document.getElementById('btn-refresh-loads').addEventListener('click', refreshLoads);
+    document.querySelectorAll('.service-btn').forEach(btn => {
+      btn.addEventListener('click', () => doTireService(btn.dataset.service));
+    });
+    document.getElementById('btn-sell-cloth').addEventListener('click', sellClothing);
+    document.getElementById('btn-restock-cloth').addEventListener('click', restockClothing);
+    document.getElementById('btn-file-tax').addEventListener('click', fileTax);
+    document.getElementById('btn-reset').addEventListener('click', resetProgress);
+
+    if (state && state.player) showDashboard();
+  });
+  </script>
+</body>
+</html>
